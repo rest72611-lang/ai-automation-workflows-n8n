@@ -1,0 +1,120 @@
+{
+  "name": "Google Form Trigger",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1rnL29D0FimZH_86cAyNT1mk9qD1E31udtZfMhBQfAH0",
+          "mode": "list",
+          "cachedResultName": "Webinar Contacts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rnL29D0FimZH_86cAyNT1mk9qD1E31udtZfMhBQfAH0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 150287411,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rnL29D0FimZH_86cAyNT1mk9qD1E31udtZfMhBQfAH0/edit#gid=150287411"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0f2a2951-ae6c-40c3-b399-c25e7d2ef138",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Replace with your credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "convertToHtmlTable",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "fc21d7f6-f612-4028-bc2e-4d5c75dc9e0c",
+      "name": "HTML"
+    },
+    {
+      "parameters": {
+        "sendTo": "assaf.fink@gmail.com",
+        "subject": "Webinar Contacts",
+        "message": "={{ $json.table }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "5b53792d-683b-440a-85e2-9e025c8a5180",
+      "name": "Send a message",
+      "webhookId": "f7d886ca-b9a9-461b-9fae-dd6379879539",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Replace with your credential"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7facfe2a-b870-4606-a8c4-4adfee3e015f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "db058573be41eed83d9075b24ab00783d6bcffb590eaefd34b0b1d4c8b11b2dc"
+  },
+  "id": "PPMrSEvZLgpLIHoB",
+  "tags": []
+}

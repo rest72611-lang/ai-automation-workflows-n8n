@@ -1,0 +1,210 @@
+{
+  "name": "Candidate and AI Recommendation",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Software programming application",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full name",
+              "fieldName": "fullName",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Describe Experience",
+              "fieldType": "textarea",
+              "fieldName": "experience",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Yeas of Experience",
+              "fieldType": "number",
+              "fieldName": "years",
+              "defaultValue": "3",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -432,
+        -80
+      ],
+      "id": "44279ac1-a0d4-45a8-8b09-b0a540aca8cd",
+      "name": "On form submission",
+      "webhookId": "49cd772c-ca3d-4369-b291-ddcb0a274b5f"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are an expert in software programming and candidate sorting."
+            },
+            {
+              "content": "=I'm building a full stack app regarding finance and crypto.\nThe backend is Python Flask, the frontend is React on TypeScript.\nHere is a candidate we're thinking about hiring.\nPlease tell us if he is fit and if so - to which post or title.\nCandidate name: {{ $json.fullName }}\nCandidate experience: {{ $json.experience }}\nCandidate years of experience: {{ $json.years }}\nAnswer briefly.\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        -224,
+        -80
+      ],
+      "id": "9ce2ff62-20d9-4b4c-a87d-4c017d957d17",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Replace with your credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ureVacMrONJ5qXx1vCwbh7RO7CnRulBDm1WC6Ufcm90",
+          "mode": "list",
+          "cachedResultName": "Candidates",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ureVacMrONJ5qXx1vCwbh7RO7CnRulBDm1WC6Ufcm90/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Details",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ureVacMrONJ5qXx1vCwbh7RO7CnRulBDm1WC6Ufcm90/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Full Name": "={{ $('On form submission').item.json.fullName }}",
+            "Experience": "={{ $('On form submission').item.json.experience }}",
+            "Years": "={{ $('On form submission').item.json.years }}",
+            "AI Summary": "={{ $json.output[0].content[0].text }}",
+            "Created At": "={{ $('On form submission').item.json.submittedAt }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Experience",
+              "displayName": "Experience",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Years",
+              "displayName": "Years",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AI Summary",
+              "displayName": "AI Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        128,
+        -80
+      ],
+      "id": "daef37e0-c222-41c6-9de6-d60ad0be812e",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Replace with your credential"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "387548d8-576e-4468-9b3f-5e2660487403",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "db058573be41eed83d9075b24ab00783d6bcffb590eaefd34b0b1d4c8b11b2dc"
+  },
+  "id": "ZkmMPxCRvV39ngZc",
+  "tags": []
+}

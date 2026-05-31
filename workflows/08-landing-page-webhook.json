@@ -1,0 +1,75 @@
+{
+  "name": "Landing Page Webhook",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "0635426e-4665-4997-b8f3-ad14a186f608",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -400,
+        -32
+      ],
+      "id": "294f9597-8ae0-46b1-8d19-a8e008ae023b",
+      "name": "Webhook",
+      "webhookId": "0635426e-4665-4997-b8f3-ad14a186f608",
+      "notesInFlow": true,
+      "notes": "Landing page: \nhttps://bina-neural-path.base44.app"
+    },
+    {
+      "parameters": {
+        "sendTo": "assaf.fink@gmail.com",
+        "subject": "ליד חדש עבור מכללת בינה",
+        "emailType": "text",
+        "message": "=First name: {{ $json.body.first_name }}\nLast name: {{ $json.body.last_name }}\nEmail: {{ $json.body.email }}\nPhone: {{ $json.body.phone }}\nNotes: {{ $json.body.notes }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -64,
+        -32
+      ],
+      "id": "ee7bee3f-65db-4e20-a7be-5ac6eada880d",
+      "name": "Send a message",
+      "webhookId": "8eedbd93-092a-4ad0-9d86-f362ba7240ff",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Replace with your credential"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "93c7051b-a51c-4a40-9501-5a2352fa26d3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "db058573be41eed83d9075b24ab00783d6bcffb590eaefd34b0b1d4c8b11b2dc"
+  },
+  "id": "L8zilmEJlNEirWYz",
+  "tags": []
+}

@@ -1,0 +1,168 @@
+{
+  "name": "Weather API",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -752,
+        -144
+      ],
+      "id": "6d45a027-5467-4fcd-ad2a-333a9fa14c01",
+      "name": "Start"
+    },
+    {
+      "parameters": {
+        "url": "https://api.weatherapi.com/v1/current.json",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key",
+              "value": "={{ $vars.weatherApiKey }}"
+            },
+            {
+              "name": "q",
+              "value": "Tel Aviv"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -544,
+        -144
+      ],
+      "id": "2dcf13c0-e921-4ab1-8304-b071a639a698",
+      "name": "Weather API"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "bd0fb63b-31f5-4632-bb3a-1dfc7c9f8134",
+              "leftValue": "={{ $json.current.temp_c }}",
+              "rightValue": 15,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "ada33387-e017-4554-8046-512f62e2b6ed",
+              "leftValue": "={{ $json.current.temp_c }}",
+              "rightValue": 27,
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            },
+            {
+              "id": "1de05dd4-671b-49b7-8bb7-7bf866f8697b",
+              "leftValue": "={{ $json.current.condition.text }}",
+              "rightValue": "Rainy",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -336,
+        -144
+      ],
+      "id": "28559a4a-7352-4c69-ac79-067cc27dcf0a",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "assaf.fink@gmail.com",
+        "subject": "Go for Jogging",
+        "emailType": "text",
+        "message": "=Temperature: {{ $json.current.temp_c }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -96,
+        -240
+      ],
+      "id": "4cd4db83-5187-4238-9a98-f58f8649b099",
+      "name": "Send a message",
+      "webhookId": "eb4ad890-6d88-433b-9da2-5f00d98719d5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Replace with your credential"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Weather API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weather API": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "52f5f6c5-c7e9-4c5a-a624-216f75cd9ae1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "db058573be41eed83d9075b24ab00783d6bcffb590eaefd34b0b1d4c8b11b2dc"
+  },
+  "id": "gUCReuJhfgzm1DH1",
+  "tags": []
+}

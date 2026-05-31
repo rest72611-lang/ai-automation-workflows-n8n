@@ -1,0 +1,119 @@
+{
+  "name": "Listen on Google Sheet",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "12S_SHnnNhb2x9_F0TLwCZnmoRt2hif-8ufEZxHTbT0M",
+          "mode": "list",
+          "cachedResultName": "Details",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12S_SHnnNhb2x9_F0TLwCZnmoRt2hif-8ufEZxHTbT0M/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12S_SHnnNhb2x9_F0TLwCZnmoRt2hif-8ufEZxHTbT0M/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        0
+      ],
+      "id": "620e27d1-c45d-4cbb-8d4b-5ad2c38d9516",
+      "name": "Listen on Google Sheet",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Replace with your credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "assaf.fink@gmail.com",
+        "subject": "Details Sheet",
+        "message": "={{ $json.table }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        160,
+        0
+      ],
+      "id": "df717b2a-e2de-4812-9394-3806ec8b238e",
+      "name": "Send a message",
+      "webhookId": "cc0f5166-e498-4fe7-b6bd-83818888a661",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Replace with your credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "convertToHtmlTable",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        -48,
+        0
+      ],
+      "id": "e56fab9a-5359-432e-be76-2fe5938e8e16",
+      "name": "HTML"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Listen on Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "13ccd7a0-03c5-4858-934f-afb031c0fded",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "db058573be41eed83d9075b24ab00783d6bcffb590eaefd34b0b1d4c8b11b2dc"
+  },
+  "id": "OOCjthkXsQgmyrbz",
+  "tags": []
+}

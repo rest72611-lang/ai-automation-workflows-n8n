@@ -1,0 +1,139 @@
+{
+  "name": "Read Google Sheet",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        -32
+      ],
+      "id": "fa9476dd-c6d5-4211-bd6b-87f52a1fb1a4",
+      "name": "Start"
+    },
+    {
+      "parameters": {
+        "sendTo": "assaf.fink@gmail.com",
+        "subject": "Google Sheet Data",
+        "message": "={{ $json.table }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        320,
+        -32
+      ],
+      "id": "d16055c4-377a-4bdc-ae4c-9946950d79cf",
+      "name": "Send Email",
+      "webhookId": "f5155470-1aac-427a-84cf-28be58d095d2",
+      "executeOnce": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Replace with your credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "12S_SHnnNhb2x9_F0TLwCZnmoRt2hif-8ufEZxHTbT0M",
+          "mode": "list",
+          "cachedResultName": "Details",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12S_SHnnNhb2x9_F0TLwCZnmoRt2hif-8ufEZxHTbT0M/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12S_SHnnNhb2x9_F0TLwCZnmoRt2hif-8ufEZxHTbT0M/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -80,
+        -32
+      ],
+      "id": "eb7fd230-1970-4841-9be1-b77cd407493a",
+      "name": "Read Google Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Replace with your credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "convertToHtmlTable",
+        "options": {
+          "customStyling": true,
+          "tableAttributes": "style=\"border: 1px solid black; background-color: green\"",
+          "headerAttributes": ""
+        }
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        128,
+        -32
+      ],
+      "id": "ffccc351-839b-4b35-be7c-a4f2b5c53072",
+      "name": "HTML"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "22a45e91-25f5-4e4f-9696-cd05e3e28b8c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "db058573be41eed83d9075b24ab00783d6bcffb590eaefd34b0b1d4c8b11b2dc"
+  },
+  "id": "A4dCZRyfilkX7lOc",
+  "tags": []
+}

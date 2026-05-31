@@ -1,0 +1,94 @@
+{
+  "name": "n8n Form",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Online Lecture",
+        "formDescription": "Register for an online lecture on 1/7/2026",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "First name: ",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Last name: ",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email: ",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone"
+            },
+            {
+              "fieldLabel": "Comments",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "994b071a-4701-4a6c-ad56-c311f97d5288",
+      "name": "On form submission",
+      "webhookId": "45eb08bf-aeec-4a71-b8d6-1233996c5924"
+    },
+    {
+      "parameters": {
+        "sendTo": "assaf.fink@gmail.com",
+        "subject": "Lecture Contact",
+        "message": "=<h4>First name: {{ $json['First name: '] }}</h4>\n<h4>Last name: {{ $json['Last name: '] }}</h4>\n<h4>Email: {{ $json['Email: '] }}</h4>\n<h4>Phone: {{ $json.Phone }}</h4>\n<h4>Comments: {{ $json.Comments }}</h4>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "5c53a199-f345-4366-b3d5-3fc6d9129901",
+      "name": "Send a message",
+      "webhookId": "39426b42-ff6a-48dd-826b-f9b80ccb6f6d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Replace with your credential"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5d281af5-df42-4a20-9168-e0d06b6e0772",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "db058573be41eed83d9075b24ab00783d6bcffb590eaefd34b0b1d4c8b11b2dc"
+  },
+  "id": "mMoN4AURV0QlrMK5",
+  "tags": []
+}

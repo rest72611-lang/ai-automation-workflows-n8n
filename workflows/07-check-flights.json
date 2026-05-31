@@ -1,0 +1,169 @@
+{
+  "name": "Check Flights",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        -48
+      ],
+      "id": "31fe2623-afc7-41b8-8e82-d5aa0e9af379",
+      "name": "Start"
+    },
+    {
+      "parameters": {
+        "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -96,
+        128
+      ],
+      "id": "705ab2c8-7cd5-4057-b2f1-8a3786fe7cdb",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1a6591de-ff75-4cb0-8c85-fa9be67ba8be",
+              "leftValue": "={{ $json.CHAORD }}",
+              "rightValue": "D",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "91a2f173-300b-4459-8987-3841d3b7478c",
+              "leftValue": "={{ $json.CHLOCCT }}",
+              "rightValue": "Narnia",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        368,
+        96
+      ],
+      "id": "3dafe25d-70f6-4422-8f23-6206b17b09c9",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "result.records",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        144,
+        -112
+      ],
+      "id": "0e9c64d7-171c-4610-9f42-437b2db166e0",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "sendTo": "assaf.fink@gmail.com",
+        "subject": "There is a flight to Italy!",
+        "message": "={{ $json.CHOPERD }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        0
+      ],
+      "id": "df96d62f-b521-47b4-abbc-073d485f1fa8",
+      "name": "Send a message",
+      "webhookId": "db3e426a-1f66-4a93-9c44-1485cb8447c5",
+      "executeOnce": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Replace with your credential"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "98ad6e6a-30d3-4c37-a905-676e2d7d3b93",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "db058573be41eed83d9075b24ab00783d6bcffb590eaefd34b0b1d4c8b11b2dc"
+  },
+  "id": "0PjPs2DQxaNsuvKp",
+  "tags": []
+}

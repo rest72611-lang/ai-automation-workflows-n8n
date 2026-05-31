@@ -1,0 +1,72 @@
+{
+  "name": "Send Email",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -816,
+        -480
+      ],
+      "id": "ef55af6c-1359-49b5-94c4-b8f95a707ac7",
+      "name": "Start",
+      "alwaysOutputData": false,
+      "executeOnce": false,
+      "retryOnFail": false,
+      "notesInFlow": false,
+      "notes": "Start workflow"
+    },
+    {
+      "parameters": {
+        "sendTo": "assaf.fink@gmail.com",
+        "subject": "Testing n8n",
+        "message": "=<h1>Test n8n</h1>\n<p>Now: {{ $now }}</p>\n<p>Today: {{ $today }}</p>",
+        "options": {
+          "senderName": "Moishe"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -592,
+        -480
+      ],
+      "id": "4abb7f0f-0348-417c-9807-5d5a7c2fe0f8",
+      "name": "Send Email",
+      "webhookId": "f0a5fda4-441b-4351-9fe3-a5720dcf0117",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Replace with your credential"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2472ee67-8d82-42fa-9fbb-5379f4b1e5fe",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "db058573be41eed83d9075b24ab00783d6bcffb590eaefd34b0b1d4c8b11b2dc"
+  },
+  "id": "kO2ooZm44trPKAnT",
+  "tags": []
+}
